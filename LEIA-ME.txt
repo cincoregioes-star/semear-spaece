@@ -1,0 +1,47 @@
+SEMEAR SPAECE — Treinamento por Descritores
+Escola de demonstração: Escola Sítio Lucas (fictícia) • Ferramenta escolar independente (não oficial)
+
+COMO ABRIR
+1. Extraia o ZIP inteiro (botão direito → Extrair tudo).
+2. Abra o index.html.
+
+PÁGINAS
+- index.html ............... página inicial
+- treinamento.html ......... simulados do estudante
+- painel-coordenador.html .. painel de professores, coordenação e gestão
+- painel-professor.html .... atalho que redireciona para o painel
+- gerar-senha.html ......... gera o código de uma nova senha (modo local)
+
+DADOS
+- questoes.js .............. banco de 180 questões (30 por série e componente)
+- simulados-fixos.js ....... 120 provas fixas de 10 questões (2P01…9M20)
+
+DESCRITORES
+- Todas as questões usam o código e o texto da Matriz de Referência SPAECE 2024
+  (SEDUC/CE). No 5º e no 9º ano a matriz segue a numeração do SAEB, com os
+  acréscimos do SPAECE: D9* (gênero discursivo) e D77* (média aritmética).
+- 18 questões trabalham habilidades que não estão na matriz da série (ex.:
+  probabilidade no 9º ano, pares e ímpares). Elas aparecem como "HC — ...
+  (complementar)" para não distorcer o diagnóstico SPAECE.
+- Recomendação: os professores de Português e Matemática devem validar a
+  classificação de cada questão antes do uso oficial na escola.
+
+SENHAS DO PAINEL
+- Modo local (sem banco online): as senhas não ficam mais escritas no código,
+  só um código de verificação (hash). As senhas atuais continuam valendo, mas
+  já circularam em arquivos anteriores: TROQUE TODAS usando gerar-senha.html.
+- Modo online (Supabase): cada pessoa entra com e-mail e senha cadastrados
+  em Authentication → Users. Veja o final do supabase-schema.sql.
+
+BANCO ONLINE (opcional)
+- supabase-schema.sql ...... cria/atualiza todas as tabelas e as regras de acesso
+- supabase-config.js ....... vem DESATIVADO. Se você já tem um com a URL do seu
+                             projeto, mantenha o seu e não substitua.
+- Regras: estudantes só enviam resultados e consultam o próprio código;
+  ninguém sem login lê nomes ou notas; a equipe (cadastrada e ativa) vê tudo.
+- Observação: a restrição "professor vê só a sua turma" é feita pelo painel.
+  No banco, qualquer pessoa da equipe cadastrada pode ler todos os resultados.
+
+IDENTIDADE VISUAL
+- semear-spaece-cabecalho.png, semear-icone-512.png, semear-icone-192.png,
+  apple-touch-icon.png, favicon.ico, og-semear-spaece-1200x630.jpg

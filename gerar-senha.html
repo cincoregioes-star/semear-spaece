@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Gerar senha — Semear SPAECE</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;background:#05080F;color:#F1F5F9;display:grid;place-items:center;padding:20px}
+.card{width:min(620px,100%);background:#0f1b2b;border:1px solid rgba(45,212,191,.3);border-radius:20px;padding:26px}
+img{height:48px;display:block;margin:0 auto 14px}
+h1{font-size:1.3rem;color:#5EEAD4;margin-bottom:8px;text-align:center}
+p{color:#cbd5e1;line-height:1.5;font-size:.95rem;margin-bottom:12px}
+label{display:block;font-weight:700;color:#FBBF24;margin:12px 0 6px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#05080F;color:#fff;font-size:1rem}
+button{margin-top:16px;width:100%;padding:13px;border-radius:12px;border:0;background:linear-gradient(90deg,#2DD4BF,#38BDF8);color:#03131a;font-weight:900;cursor:pointer;font-size:1rem}
+pre{margin-top:16px;white-space:pre-wrap;word-break:break-all;background:#020617;border:1px solid #334155;border-radius:12px;padding:12px;font-family:monospace;font-size:.85rem;color:#a7f3d0;min-height:48px}
+small{color:#94a3b8;display:block;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="semear-spaece-cabecalho.png" alt="Semear SPAECE">
+  <h1>Gerar nova senha do painel (modo local)</h1>
+  <p>Use esta página para trocar a senha de um professor sem escrever a senha no código. O cálculo é feito só neste computador; nada é enviado pela internet.</p>
+  <label for="u">Usuário</label>
+  <input id="u" placeholder="ex.: ana.ribeiro" autocomplete="off">
+  <label for="s">Nova senha</label>
+  <input id="s" type="password" placeholder="mínimo 8 caracteres, misture letras e números" autocomplete="new-password">
+  <button onclick="gerar()">Gerar código da senha</button>
+  <pre id="out">O código aparecerá aqui.</pre>
+  <small>Depois, abra <b>painel-coordenador.html</b> num editor de texto, procure o usuário na lista <b>USUARIOS_PAINEL</b> e troque o valor de <b>senha_hash</b> pelo código gerado.<br>
+  Com o banco online (Supabase) ativado, as senhas são definidas em Authentication → Users, e esta página não é necessária.</small>
+</div>
+<script>
+async function gerar(){
+  const u=document.getElementById("u").value.trim().toLowerCase();
+  const s=document.getElementById("s").value.trim();
+  const out=document.getElementById("out");
+  if(!u||!s){out.textContent="Preencha usuário e senha.";return}
+  if(s.length<8){out.textContent="Use uma senha com pelo menos 8 caracteres.";return}
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("semear-spaece:"+u+":"+s));
+  const h=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  out.textContent='usuário: '+u+'\nsenha_hash:"'+h+'"';
+}
+</script>
+</body>
+</html>
