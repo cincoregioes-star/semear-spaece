@@ -12,6 +12,12 @@ PÁGINAS
 - painel-professor.html .... atalho que redireciona para o painel
 - gerar-senha.html ......... gera o código de uma nova senha (modo local)
 
+ASSISTENTES VIRTUAIS (botão flutuante de ajuda)
+- assistente.js ............ botão, menu, busca e "Me leve até lá"
+- assistente-conteudo.js ... perguntas e respostas (edite aqui os textos)
+- Broto (estudante e página inicial), Ipê (professor),
+  Juazeiro (coordenação e gestão), Carnaúba (administrador)
+
 DADOS
 - questoes.js .............. banco de 180 questões (30 por série e componente)
 - simulados-fixos.js ....... 120 provas fixas de 10 questões (2P01…9M20)
